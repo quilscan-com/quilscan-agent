@@ -39,7 +39,7 @@ import (
 	"github.com/quilscan-com/quilscan-agent/internal/ws"
 )
 
-var version = "1.2.6"
+var version = "1.2.7"
 
 type startStopCtl interface {
 	Start(string) error

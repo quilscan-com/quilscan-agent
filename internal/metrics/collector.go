@@ -18,6 +18,7 @@ import (
 
 	"github.com/quilscan-com/quilscan-agent/internal/diskinspect"
 	"github.com/quilscan-com/quilscan-agent/internal/diskselection"
+	"github.com/quilscan-com/quilscan-agent/internal/svcctl"
 
 	"github.com/shirou/gopsutil/v3/cpu"
 	"github.com/shirou/gopsutil/v3/disk"
@@ -296,7 +297,7 @@ func (c *Collector) sample() map[string]interface{} {
 		}
 	}
 
-	if rss := nodeProcessRSSBytes(); rss > 0 {
+	if rss := nodeProcessRSSBytes(c.UnitName); rss > 0 {
 		frame["node_mem_bytes"] = rss
 		frame["node_mem_sub"] = humanBytes(uint64(rss))
 	}
@@ -664,16 +665,19 @@ func parseDarwinTopCPUPercent(out []byte) (float64, bool) {
 	return round1(100 - idle), true
 }
 
-func nodeProcessRSSBytes() int64 {
-	out, err := exec.Command("pgrep", "-x", "quilibrium-node").Output()
-	if err != nil {
+func nodeProcessRSSBytes(unit string) int64 {
+	if unit == "" {
 		return 0
 	}
-	fields := strings.Fields(string(out))
-	if len(fields) == 0 {
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	// The executable is also used by short-lived --node-info probes. Only the
+	// service manager can identify which process owns the node service.
+	pid := svcctl.ReadNodeProcess(ctx, unit).PID
+	if pid <= 0 {
 		return 0
 	}
-	rss, err := exec.Command("ps", "-o", "rss=", "-p", fields[0]).Output()
+	rss, err := exec.CommandContext(ctx, "ps", "-o", "rss=", "-p", strconv.Itoa(pid)).Output()
 	if err != nil {
 		return 0
 	}
