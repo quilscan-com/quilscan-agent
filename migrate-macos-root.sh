@@ -11,7 +11,7 @@
 #   - Existing node .config directories are not copied, moved, chowned, or rewritten.
 #
 # Usage:
-#   curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/migrate-macos-root.sh | sudo bash -s -- --yes
+#   curl -fsSL https://releases.quilscan.com/quilscan-agent/migrate-macos-root.sh | sudo bash -s -- --yes
 #   sudo ./migrate-macos-root.sh --dry-run
 
 set -euo pipefail
@@ -19,7 +19,7 @@ set -euo pipefail
 AGENT_LABEL="com.quilscan.agent"
 NODE_LABEL="com.quilscan.node"
 DEFAULT_BACKEND_URL="wss://api.quilscan.com/api/agent/ws"
-QSA_RELEASE_URL="${QSA_RELEASE_URL:-https://qstorage.quilibrium.com/quilscan-agent}"
+QSA_RELEASE_URL="${QSA_RELEASE_URL:-https://releases.quilscan.com/quilscan-agent}"
 AGENT_PLATFORM="darwin-arm64"
 NODE_FILE_LIMIT=524288
 MAXFILES_LABEL="limit.maxfiles"
@@ -45,7 +45,7 @@ Options:
   -h, --help         Show this help.
 
 Examples:
-  curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/migrate-macos-root.sh | sudo bash -s -- --yes
+  curl -fsSL https://releases.quilscan.com/quilscan-agent/migrate-macos-root.sh | sudo bash -s -- --yes
   sudo $0 --dry-run
   sudo $0 --yes
 USAGE

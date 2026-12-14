@@ -30,7 +30,7 @@ Run the install command on the machine that will run the node.
 Run:
 
 ```bash
-curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/install.sh | sudo bash
+curl -fsSL https://releases.quilscan.com/quilscan-agent/install.sh | sudo bash
 ```
 
 The installer will:
@@ -171,7 +171,7 @@ Use this when you want to keep the agent connected to Quilscan but remove the
 managed node from the machine:
 
 ```bash
-curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/remove-node.sh | sudo bash
+curl -fsSL https://releases.quilscan.com/quilscan-agent/remove-node.sh | sudo bash
 ```
 
 The script stops the managed node service and moves managed node artifacts into
@@ -191,7 +191,7 @@ After removal, reconnect in Node Console and install a fresh node when needed.
 Use this when you no longer want this machine connected to Quilscan:
 
 ```bash
-curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/uninstall.sh | sudo bash
+curl -fsSL https://releases.quilscan.com/quilscan-agent/uninstall.sh | sudo bash
 ```
 
 The uninstall script removes:
@@ -209,7 +209,7 @@ The uninstall script preserves existing node files if they are present.
 Uninstall the existing agent first:
 
 ```bash
-curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/uninstall.sh | sudo bash
+curl -fsSL https://releases.quilscan.com/quilscan-agent/uninstall.sh | sudo bash
 ```
 
 Then run the installer again.
@@ -357,7 +357,7 @@ quilscan-agent-darwin-arm64.sig
 The update action only accepts URLs under:
 
 ```text
-https://qstorage.quilibrium.com/quilscan-agent
+https://releases.quilscan.com/quilscan-agent
 ```
 
 During an update, the agent downloads the selected platform binary, downloads

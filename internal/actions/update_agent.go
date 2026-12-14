@@ -16,13 +16,13 @@ import (
 // urlPrefixSeparator is what we require between the trusted prefix and
 // the rest of the download URL when validating client-supplied overrides.
 // Without the trailing slash a malicious caller could pass
-// "https://qstorage.quilibrium.com.attacker.com/..." which would still
+// "https://releases.quilscan.com.attacker.com/..." which would still
 // pass HasPrefix but resolve to attacker-controlled DNS.
 const urlPrefixSeparator = "/"
 
 // DefaultAgentReleaseURLPrefix is where the install script also reads the
 // initial binary from. Frontend can override per-call via cmd args.
-const DefaultAgentReleaseURLPrefix = "https://qstorage.quilibrium.com/quilscan-agent"
+const DefaultAgentReleaseURLPrefix = "https://releases.quilscan.com/quilscan-agent"
 
 const agentSigningPublicKeyBase64 = "CdZQuKKKObFcsQY61nhp4vZw7H6jBGBnlav7NuIh53k="
 

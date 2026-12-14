@@ -14,9 +14,9 @@
 #         preserved at their original path.
 #
 # Usage:
-#   curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/remove-node.sh | sudo bash    (macOS system-mode)
-#   curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/remove-node.sh | bash         (macOS legacy user-mode)
-#   curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/remove-node.sh | sudo bash    (Linux)
+#   curl -fsSL https://releases.quilscan.com/quilscan-agent/remove-node.sh | sudo bash    (macOS system-mode)
+#   curl -fsSL https://releases.quilscan.com/quilscan-agent/remove-node.sh | bash         (macOS legacy user-mode)
+#   curl -fsSL https://releases.quilscan.com/quilscan-agent/remove-node.sh | sudo bash    (Linux)
 
 set -euo pipefail
 
@@ -237,7 +237,7 @@ remove_node_macos() {
     agent_domain="system"
   elif [ -f "/Library/Application Support/quilscan-agent/state.yaml" ] || launchctl print "system/$label" >/dev/null 2>&1; then
     echo "System-mode node detected. Re-run with sudo:" >&2
-    echo "  curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/remove-node.sh | sudo bash" >&2
+    echo "  curl -fsSL https://releases.quilscan.com/quilscan-agent/remove-node.sh | sudo bash" >&2
     exit 1
   fi
   verify_agent_ownership_macos "$agent_bin" "$agent_plist" "$state"

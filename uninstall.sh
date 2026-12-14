@@ -12,9 +12,9 @@
 # After Agent uninstall, any remaining Node/qclient artifacts are user-managed.
 #
 # Usage:
-#   curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/uninstall.sh | sudo bash         (macOS system-mode)
-#   curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/uninstall.sh | bash              (macOS legacy user-mode)
-#   curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/uninstall.sh | sudo bash         (Linux)
+#   curl -fsSL https://releases.quilscan.com/quilscan-agent/uninstall.sh | sudo bash         (macOS system-mode)
+#   curl -fsSL https://releases.quilscan.com/quilscan-agent/uninstall.sh | bash              (macOS legacy user-mode)
+#   curl -fsSL https://releases.quilscan.com/quilscan-agent/uninstall.sh | sudo bash         (Linux)
 
 set -euo pipefail
 
@@ -74,7 +74,7 @@ uninstall_macos() {
     fi
   elif [[ -e "/Library/LaunchDaemons/${AGENT_LABEL}.plist" || -e "/Library/Application Support/quilscan-agent" || -e "/usr/local/bin/quilscan-agent" || -e "/usr/local/bin/quilscan-agent.sig" || -e "/usr/local/bin/quilscan-agent.new" || -e "/usr/local/bin/quilscan-agent.sig.new" ]]; then
     echo "System-mode macOS agent detected. Re-run with sudo:" >&2
-    echo "  curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/uninstall.sh | sudo bash" >&2
+    echo "  curl -fsSL https://releases.quilscan.com/quilscan-agent/uninstall.sh | sudo bash" >&2
     exit 1
   fi
 

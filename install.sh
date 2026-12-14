@@ -11,12 +11,12 @@
 #   QSA_RELEASE_URL  Override the release asset prefix (for private mirrors)
 #
 # Usage:
-#   curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/install.sh | sudo bash    (macOS)
-#   curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/install.sh | sudo bash    (Linux)
+#   curl -fsSL https://releases.quilscan.com/quilscan-agent/install.sh | sudo bash    (macOS)
+#   curl -fsSL https://releases.quilscan.com/quilscan-agent/install.sh | sudo bash    (Linux)
 
 set -euo pipefail
 
-QSA_RELEASE_URL="${QSA_RELEASE_URL:-https://qstorage.quilibrium.com/quilscan-agent}"
+QSA_RELEASE_URL="${QSA_RELEASE_URL:-https://releases.quilscan.com/quilscan-agent}"
 AGENT_LABEL="com.quilscan.agent"
 STAGED_TEMP_BIN=""
 
@@ -398,9 +398,9 @@ install_linux() {
     for path in "${existing[@]}"; do echo "  - $path" >&2; done
     echo "" >&2
     echo "For a clean reinstall, run:" >&2
-    echo "  curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/remove-node.sh | sudo bash" >&2
-    echo "  curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/uninstall.sh | sudo bash" >&2
-    echo "  curl -fsSL https://qstorage.quilibrium.com/quilscan-agent/install.sh | sudo bash" >&2
+    echo "  curl -fsSL https://releases.quilscan.com/quilscan-agent/remove-node.sh | sudo bash" >&2
+    echo "  curl -fsSL https://releases.quilscan.com/quilscan-agent/uninstall.sh | sudo bash" >&2
+    echo "  curl -fsSL https://releases.quilscan.com/quilscan-agent/install.sh | sudo bash" >&2
     echo "If you keep the Node, uninstall-only leaves it user-managed and this clean installer will still block." >&2
     exit 1
   fi
